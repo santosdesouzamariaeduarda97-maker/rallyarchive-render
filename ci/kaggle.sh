@@ -22,7 +22,8 @@ i=0; s=0
 while python3 -c "import sys; sys.exit(0 if $s < $TOTAL - 1e-6 else 1)"; do
   e=$(python3 -c "print(f'{min($s + $CHUNK, $TOTAL):g}')")
   n=$(printf "%02d" $i); f="$OUT/parts/full_part_$n.mp4"
-  if [ -s "$f" ]; then echo "== parte $n ja pronta"; else
+  if [ -n "${PARTS:-}" ] && ! echo " $PARTS " | grep -q " $i "; then :
+  elif [ -s "$f" ]; then echo "== parte $n ja pronta"; else
     echo "== parte $n ($s s ate $e s) comecou $(date +%T)"
     t0=$(date +%s)
     $HF render --start $s --end $e --quality delivery --fps 30 --workers auto -o "$f.tmp.mp4" > "$OUT/render_$n.log" 2>&1
@@ -34,6 +35,7 @@ while python3 -c "import sys; sys.exit(0 if $s < $TOTAL - 1e-6 else 1)"; do
   i=$((i + 1)); s=$(python3 -c "print(f'{$s + $CHUNK:g}')")
 done
 
+if [ -n "${PARTS:-}" ]; then echo "== PRONTO: partes $PARTS em $OUT/parts"; exit 0; fi
 echo "== juntando as partes"
 cd "$OUT" && bash "$OLDPWD/ci/merge.sh" parts RallyArchive_Julia_Bergmann.mp4 && \
   ffmpeg -v info -i RallyArchive_Julia_Bergmann.mp4 -vf "blackdetect=d=1:pix_th=0.05" -an -f null - 2>&1 | grep blackdetect | tail -10
