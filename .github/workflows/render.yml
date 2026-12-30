@@ -1,17 +1,11 @@
 name: render
 
+# Dispara quando ci/run.json muda (ou manualmente pela aba Actions).
 on:
+  push:
+    branches: [main]
+    paths: ["ci/run.json"]
   workflow_dispatch:
-    inputs:
-      mode:
-        description: "test = um trecho de 10 s; full = video inteiro em partes"
-        default: test
-        type: choice
-        options: [test, full]
-      only:
-        description: "Opcional: refazer so estas partes (ex: 3,7). Vazio = todas"
-        default: ""
-        required: false
 
 permissions:
   contents: write
@@ -27,13 +21,15 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
+      mode: ${{ steps.m.outputs.mode }}
     steps:
+      - uses: actions/checkout@v4
       - id: m
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
-          mode = "${{ inputs.mode }}"
-          only = [int(x) for x in "${{ inputs.only }}".replace(" ", "").split(",") if x]
+          cfg = json.load(open("ci/run.json"))
+          mode, only = cfg.get("mode", "test"), cfg.get("only", [])
           total, chunk = float(os.environ["TOTAL"]), int(os.environ["CHUNK"])
           if mode == "test":
               parts = [{"i": 0, "s": "0", "e": "10"}]
@@ -45,11 +41,12 @@ jobs:
                   i += 1; s += chunk
               if only:
                   parts = [p for p in parts if p["i"] in only]
+          print("mode=" + mode)
           print("matrix=" + json.dumps({"include": parts}))
           PY
       - name: ensure release
         env: { GH_TOKEN: "${{ github.token }}" }
-        run: gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "Render" --notes "Partes e video final"
+        run: gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Render" --notes "Partes e video final"
 
   render:
     needs: plan
@@ -65,25 +62,34 @@ jobs:
         with: { node-version: "22" }
       - name: ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - name: doctor
-        run: $HF doctor --json | head -c 4000 || true
       - name: render part
         env:
           PRODUCER_PAGE_UNRESPONSIVE_TIMEOUT_MS: "600000"
         run: |
           n=$(printf "%02d" ${{ matrix.i }})
-          mkdir -p out
+          f="out/${{ needs.plan.outputs.mode }}_part_$n.mp4"
+          mkdir -p out info
+          echo "cpus=$(nproc) mem=$(free -g | awk '/Mem/{print $2}')G" > info/part_$n.txt
           start=$(date +%s)
-          $HF render --start ${{ matrix.s }} --end ${{ matrix.e }} --quality delivery --fps 30 --workers auto -o "out/${{ inputs.mode }}_part_$n.mp4"
-          echo "seconds=$(( $(date +%s) - start ))"
-          ffprobe -v error -count_packets -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,nb_read_packets:format=duration -of compact "out/${{ inputs.mode }}_part_$n.mp4"
+          set +e
+          $HF render --start ${{ matrix.s }} --end ${{ matrix.e }} --quality delivery --fps 30 --workers auto -o "$f" > render.log 2>&1
+          rc=$?
+          set -e
+          echo "part=$n start=${{ matrix.s }} end=${{ matrix.e }} rc=$rc seconds=$(( $(date +%s) - start ))" >> info/part_$n.txt
+          grep -E "WARN|ERROR|Error|fail" render.log | grep -v "sparse keyframes" | tail -20 >> info/part_$n.txt || true
+          tail -c 1500 render.log >> info/part_$n.txt
+          [ -f "$f" ] && ffprobe -v error -count_packets -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,nb_read_packets:format=duration,size -of compact "$f" >> info/part_$n.txt
+          exit $rc
       - name: upload part
         env: { GH_TOKEN: "${{ github.token }}" }
-        run: gh release upload "$TAG" out/*.mp4 --clobber -R "$GITHUB_REPOSITORY"
+        run: gh release upload "$TAG" out/*.mp4 --clobber
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "info-${{ matrix.i }}", path: info, retention-days: 3 }
 
   merge:
-    needs: render
-    if: ${{ inputs.mode == 'full' }}
+    needs: [plan, render]
+    if: ${{ needs.plan.outputs.mode == 'full' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -91,9 +97,34 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: download parts
         env: { GH_TOKEN: "${{ github.token }}" }
-        run: mkdir -p parts && gh release download "$TAG" -p "full_part_*.mp4" -D parts -R "$GITHUB_REPOSITORY"
+        run: mkdir -p parts && gh release download "$TAG" -p "full_part_*.mp4" -D parts
       - name: merge
-        run: bash ci/merge.sh parts RallyArchive_Julia_Bergmann.mp4
+        run: |
+          mkdir -p info
+          bash ci/merge.sh parts RallyArchive_Julia_Bergmann.mp4 2>&1 | tee info/merge.txt
+          ffmpeg -v error -i RallyArchive_Julia_Bergmann.mp4 -vf "blackdetect=d=1:pix_th=0.05" -an -f null - 2>&1 | tail -20 >> info/merge.txt || true
+          ffmpeg -v info -i RallyArchive_Julia_Bergmann.mp4 -vf "blackdetect=d=1:pix_th=0.05" -an -f null - 2>&1 | grep blackdetect | tail -20 >> info/merge.txt || true
+          ffmpeg -i RallyArchive_Julia_Bergmann.mp4 -af silencedetect=n=-50dB:d=3 -vn -f null - 2>&1 | grep silence_ | tail -20 >> info/merge.txt || true
       - name: upload final
         env: { GH_TOKEN: "${{ github.token }}" }
-        run: gh release upload "$TAG" RallyArchive_Julia_Bergmann.mp4 --clobber -R "$GITHUB_REPOSITORY"
+        run: gh release upload "$TAG" RallyArchive_Julia_Bergmann.mp4 --clobber
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "info-merge", path: info, retention-days: 3 }
+
+  report:
+    needs: [plan, render, merge]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: info, pattern: "info-*", merge-multiple: true }
+      - name: push report to branch "status"
+        run: |
+          mkdir -p rep && cp -r info/. rep/ 2>/dev/null || true
+          cd rep
+          echo "run=${{ github.run_id }} mode=${{ needs.plan.outputs.mode }} render=${{ needs.render.result }} merge=${{ needs.merge.result }} at=$(date -u +%FT%TZ)" > STATUS.txt
+          git init -q -b status
+          git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
+          git add -A && git commit -qm "report ${{ github.run_id }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" status
