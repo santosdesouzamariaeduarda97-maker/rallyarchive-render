@@ -1,0 +1,36 @@
+cpus=4 mem=15G
+part=11 start=528 end=576 rc=0 seconds=599
+[Browser:WARN] [.WebGL-0x3f8400386a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[Browser:WARN] [.WebGL-0x3f8400386a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[Browser:WARN] [.WebGL-0x3f8400386a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[Browser:WARN] [.WebGL-0x3f8400386a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[WARN] [Render] Measured slow frame capture during auto-worker calibration. {"renderJobId":"25115192-9001-4bf2-b0f6-ae1de3505cab","multiplier":2.06,"p95Ms":1238,"coresPerWorker":1.1731056790401826,"browserRssMb":1339,"sampledFrames":[15841,16200,16560,16920,17279],"sampleMs":[844,1043,992,917,1238]}
+[Browser:WARN] [.WebGL-0x3c4003baa00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[Browser:WARN] [.WebGL-0x2a24003b2a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[Browser:WARN] [.WebGL-0x2a24003b2a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[Browser:WARN] [.WebGL-0x3c4003baa00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[Browser:WARN] [.WebGL-0x2a24003b2a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[Browser:WARN] [.WebGL-0x3c4003baa00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[Browser:WARN] [.WebGL-0x2a24003b2a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[Browser:WARN] [.WebGL-0x3c4003baa00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+�███████░░░░░░░░  70%  Collecting frame 1/1440
+@hf-progress {"code":"capture","done":1440,"total":1440,"pct":70}
+  █████████████████░░░░░░░░  70%  Collecting frame 1440/1440
+@hf-progress {"code":"capture","done":1440,"total":1440,"pct":70}
+  ██████████████████░░░░░░░  75%  Encoding video
+@hf-progress {"code":"encode","done":0,"total":1440,"pct":75}
+  ██████████████████████░░░  90%  Encoding frame 1440/1440
+@hf-progress {"code":"encode","done":1440,"total":1440,"pct":90}
+  ██████████████████████░░░  90%  Assembling final video
+@hf-progress {"code":"assemble","done":0,"total":48,"pct":90}
+  ████████████████████████░  99%  Assembling final video
+@hf-progress {"code":"assemble","done":48,"total":48,"pct":99}
+  █████████████████████████  100%  Render complete
+
+◇  /home/runner/work/rallyarchive-render/rallyarchive-render/out/full_part_11.mp4
+   96.2 MB · 48.0s video · rendered in 9m 48.9s
+   beginframe capture · software gpu · compile 10.4s · extract 51.2s · audio 24.3s · probe 3.9s · setup 9.3s · capture 8m 36.3s · encode 1.0s · assemble 0.2s
+@hf-result {"version":1,"operation":"render","reference_background":{"kind":"solid","rgb":[11,11,11]}}
+stream|codec_name=h264|codec_type=video|width=1920|height=1080|r_frame_rate=30/1|nb_read_packets=1440
+stream|codec_name=aac|codec_type=audio|r_frame_rate=0/0|nb_read_packets=2251
+format|duration=48.000000|size=100877203
