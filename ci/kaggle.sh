@@ -14,7 +14,10 @@ if ! command -v node >/dev/null || [ "$(node -v | cut -d. -f1 | tr -d v)" -lt 20
   curl -fsSL https://nodejs.org/dist/v22.12.0/node-v22.12.0-linux-x64.tar.xz | tar -xJ -C /usr/local --strip-components=1
 fi
 command -v ffmpeg >/dev/null || { apt-get update -qq && apt-get install -y -qq ffmpeg; }
-apt-get install -y -qq libnss3 libatk-bridge2.0-0 libgbm1 libxkbcommon0 libasound2 libxcomposite1 libxdamage1 libxrandr2 libpango-1.0-0 libcairo2 fonts-liberation >/dev/null 2>&1 || true
+apt-get update -qq >/dev/null 2>&1 || true
+for pkg in libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libatspi2.0-0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libasound2 fonts-liberation; do
+  apt-get install -y -qq "$pkg" >/dev/null 2>&1 || apt-get install -y -qq "${pkg}t64" >/dev/null 2>&1 || echo "aviso: $pkg nao instalado"
+done
 HF="npx --yes hyperframes@0.10.82"
 $HF doctor 2>&1 | tail -15
 
