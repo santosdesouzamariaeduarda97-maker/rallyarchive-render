@@ -29,8 +29,13 @@ while python3 -c "import sys; sys.exit(0 if $s < $TOTAL - 1e-6 else 1)"; do
   elif [ -s "$f" ]; then echo "== parte $n ja pronta"; else
     echo "== parte $n ($s s ate $e s) comecou $(date +%T)"
     t0=$(date +%s)
-    $HF render --start $s --end $e --quality delivery --fps 30 --workers auto -o "$f.tmp.mp4" > "$OUT/render_$n.log" 2>&1
-    rc=$?
+    $HF render --start $s --end $e --quality delivery --fps 30 --workers auto -o "$f.tmp.mp4" > "$OUT/render_$n.log" 2>&1 &
+    pid=$!
+    while kill -0 $pid 2>/dev/null; do
+      sleep 60
+      echo "   [$(date +%T)] parte $n: $(grep -o '@hf-progress {[^}]*}' "$OUT/render_$n.log" | tail -1)"
+    done
+    wait $pid; rc=$?
     if [ $rc -ne 0 ] || [ ! -s "$f.tmp.mp4" ]; then echo "ERRO na parte $n (codigo $rc):"; tail -30 "$OUT/render_$n.log"; exit 1; fi
     mv "$f.tmp.mp4" "$f"
     echo "== parte $n pronta em $(( $(date +%s) - t0 )) s  ($(( i + 1 ))/14)"
