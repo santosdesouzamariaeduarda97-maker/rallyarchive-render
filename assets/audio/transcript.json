@@ -1,0 +1,1220 @@
+[
+  {
+    "text": "mas",
+    "start": 0.08,
+    "end": 0.2,
+    "id": "w0"
+  },
+  {
+    "text": "uma",
+    "start": 0.2,
+    "end": 0.4,
+    "id": "w1"
+  },
+  {
+    "text": "medalha",
+    "start": 0.4,
+    "end": 0.87,
+    "id": "w2"
+  },
+  {
+    "text": "olímpica",
+    "start": 0.87,
+    "end": 1.39,
+    "id": "w3"
+  },
+  {
+    "text": "não",
+    "start": 1.39,
+    "end": 1.57,
+    "id": "w4"
+  },
+  {
+    "text": "encerra",
+    "start": 1.72,
+    "end": 2.05,
+    "id": "w5"
+  },
+  {
+    "text": "uma",
+    "start": 2.05,
+    "end": 2.25,
+    "id": "w6"
+  },
+  {
+    "text": "carreira.",
+    "start": 2.25,
+    "end": 2.92,
+    "id": "w7"
+  },
+  {
+    "text": "Na",
+    "start": 2.99,
+    "end": 3.09,
+    "id": "w8"
+  },
+  {
+    "text": "verdade,",
+    "start": 3.09,
+    "end": 3.85,
+    "id": "w9"
+  },
+  {
+    "text": "ela",
+    "start": 3.85,
+    "end": 3.94,
+    "id": "w10"
+  },
+  {
+    "text": "aumenta",
+    "start": 4.12,
+    "end": 4.69,
+    "id": "w11"
+  },
+  {
+    "text": "a",
+    "start": 4.69,
+    "end": 4.77,
+    "id": "w12"
+  },
+  {
+    "text": "expectativa.",
+    "start": 4.77,
+    "end": 6,
+    "id": "w13"
+  },
+  {
+    "text": "Depois",
+    "start": 6.08,
+    "end": 6.48,
+    "id": "w14"
+  },
+  {
+    "text": "de",
+    "start": 6.48,
+    "end": 6.64,
+    "id": "w15"
+  },
+  {
+    "text": "Paris,",
+    "start": 6.64,
+    "end": 7.22,
+    "id": "w16"
+  },
+  {
+    "text": "Julia",
+    "start": 7.22,
+    "end": 7.55,
+    "id": "w17"
+  },
+  {
+    "text": "precisava",
+    "start": 7.55,
+    "end": 8.1,
+    "id": "w18"
+  },
+  {
+    "text": "mostrar",
+    "start": 8.15,
+    "end": 8.59,
+    "id": "w19"
+  },
+  {
+    "text": "que",
+    "start": 8.59,
+    "end": 9.05,
+    "id": "w20"
+  },
+  {
+    "text": "poderia",
+    "start": 9.05,
+    "end": 9.16,
+    "id": "w21"
+  },
+  {
+    "text": "continuar",
+    "start": 9.16,
+    "end": 9.77,
+    "id": "w22"
+  },
+  {
+    "text": "evoluindo",
+    "start": 9.97,
+    "end": 10.55,
+    "id": "w23"
+  },
+  {
+    "text": "e",
+    "start": 10.55,
+    "end": 10.66,
+    "id": "w24"
+  },
+  {
+    "text": "manter",
+    "start": 10.66,
+    "end": 11.05,
+    "id": "w25"
+  },
+  {
+    "text": "seu",
+    "start": 11.05,
+    "end": 11.23,
+    "id": "w26"
+  },
+  {
+    "text": "espaço",
+    "start": 11.25,
+    "end": 11.6,
+    "id": "w27"
+  },
+  {
+    "text": "entre",
+    "start": 11.78,
+    "end": 12,
+    "id": "w28"
+  },
+  {
+    "text": "as",
+    "start": 12,
+    "end": 12.13,
+    "id": "w29"
+  },
+  {
+    "text": "principais",
+    "start": 12.13,
+    "end": 12.81,
+    "id": "w30"
+  },
+  {
+    "text": "jogadoras",
+    "start": 12.81,
+    "end": 13.41,
+    "id": "w31"
+  },
+  {
+    "text": "do",
+    "start": 13.41,
+    "end": 13.63,
+    "id": "w32"
+  },
+  {
+    "text": "mundo.",
+    "start": 13.63,
+    "end": 14.16,
+    "id": "w33"
+  },
+  {
+    "text": "O",
+    "start": 14.23,
+    "end": 14.25,
+    "id": "w34"
+  },
+  {
+    "text": "desafio",
+    "start": 14.25,
+    "end": 14.83,
+    "id": "w35"
+  },
+  {
+    "text": "agora",
+    "start": 14.83,
+    "end": 15.18,
+    "id": "w36"
+  },
+  {
+    "text": "era",
+    "start": 15.36,
+    "end": 15.56,
+    "id": "w37"
+  },
+  {
+    "text": "transformar",
+    "start": 15.56,
+    "end": 16.53,
+    "id": "w38"
+  },
+  {
+    "text": "uma",
+    "start": 16.53,
+    "end": 16.76,
+    "id": "w39"
+  },
+  {
+    "text": "grande",
+    "start": 17.21,
+    "end": 17.32,
+    "id": "w40"
+  },
+  {
+    "text": "conquista",
+    "start": 17.32,
+    "end": 17.93,
+    "id": "w41"
+  },
+  {
+    "text": "em",
+    "start": 18.13,
+    "end": 18.28,
+    "id": "w42"
+  },
+  {
+    "text": "consistência.",
+    "start": 18.28,
+    "end": 19.62,
+    "id": "w43"
+  },
+  {
+    "text": "Em",
+    "start": 19.8,
+    "end": 19.9,
+    "id": "w44"
+  },
+  {
+    "text": "2025",
+    "start": 19.9,
+    "end": 20.98,
+    "id": "w45"
+  },
+  {
+    "text": "e",
+    "start": 20.98,
+    "end": 21.07,
+    "id": "w46"
+  },
+  {
+    "text": "2006,",
+    "start": 21.07,
+    "end": 22.26,
+    "id": "w47"
+  },
+  {
+    "text": "ela",
+    "start": 22.26,
+    "end": 22.32,
+    "id": "w48"
+  },
+  {
+    "text": "seguiu",
+    "start": 22.42,
+    "end": 22.73,
+    "id": "w49"
+  },
+  {
+    "text": "participando",
+    "start": 22.78,
+    "end": 23.34,
+    "id": "w50"
+  },
+  {
+    "text": "do",
+    "start": 23.34,
+    "end": 23.5,
+    "id": "w51"
+  },
+  {
+    "text": "ciclo",
+    "start": 23.69,
+    "end": 23.86,
+    "id": "w52"
+  },
+  {
+    "text": "da",
+    "start": 23.86,
+    "end": 24,
+    "id": "w53"
+  },
+  {
+    "text": "seleção",
+    "start": 24,
+    "end": 24.4,
+    "id": "w54"
+  },
+  {
+    "text": "brasileira",
+    "start": 24.52,
+    "end": 25.19,
+    "id": "w55"
+  },
+  {
+    "text": "e",
+    "start": 25.19,
+    "end": 25.36,
+    "id": "w56"
+  },
+  {
+    "text": "avançando",
+    "start": 25.36,
+    "end": 25.93,
+    "id": "w57"
+  },
+  {
+    "text": "em",
+    "start": 25.95,
+    "end": 26.07,
+    "id": "w58"
+  },
+  {
+    "text": "sua",
+    "start": 26.07,
+    "end": 26.27,
+    "id": "w59"
+  },
+  {
+    "text": "carreira",
+    "start": 26.27,
+    "end": 26.81,
+    "id": "w60"
+  },
+  {
+    "text": "internacional.",
+    "start": 26.81,
+    "end": 27.88,
+    "id": "w61"
+  },
+  {
+    "text": "Em",
+    "start": 28.01,
+    "end": 28.09,
+    "id": "w62"
+  },
+  {
+    "text": "2006,",
+    "start": 28.09,
+    "end": 29.17,
+    "id": "w63"
+  },
+  {
+    "text": "também",
+    "start": 29.17,
+    "end": 29.51,
+    "id": "w64"
+  },
+  {
+    "text": "passou",
+    "start": 29.69,
+    "end": 30.04,
+    "id": "w65"
+  },
+  {
+    "text": "a",
+    "start": 30.09,
+    "end": 30.16,
+    "id": "w66"
+  },
+  {
+    "text": "defender",
+    "start": 30.16,
+    "end": 30.54,
+    "id": "w67"
+  },
+  {
+    "text": "o",
+    "start": 30.54,
+    "end": 30.85,
+    "id": "w68"
+  },
+  {
+    "text": "escandite",
+    "start": 30.99,
+    "end": 31.54,
+    "id": "w69"
+  },
+  {
+    "text": "da",
+    "start": 31.54,
+    "end": 31.69,
+    "id": "w70"
+  },
+  {
+    "text": "Itália,",
+    "start": 31.69,
+    "end": 32.22,
+    "id": "w71"
+  },
+  {
+    "text": "dando",
+    "start": 32.3,
+    "end": 32.64,
+    "id": "w72"
+  },
+  {
+    "text": "mais",
+    "start": 32.64,
+    "end": 32.98,
+    "id": "w73"
+  },
+  {
+    "text": "um",
+    "start": 32.98,
+    "end": 33.15,
+    "id": "w74"
+  },
+  {
+    "text": "passo",
+    "start": 33.15,
+    "end": 33.57,
+    "id": "w75"
+  },
+  {
+    "text": "em",
+    "start": 33.57,
+    "end": 33.74,
+    "id": "w76"
+  },
+  {
+    "text": "sua",
+    "start": 33.74,
+    "end": 33.99,
+    "id": "w77"
+  },
+  {
+    "text": "trajetória",
+    "start": 33.99,
+    "end": 34.81,
+    "id": "w78"
+  },
+  {
+    "text": "no",
+    "start": 34.81,
+    "end": 34.83,
+    "id": "w79"
+  },
+  {
+    "text": "vole",
+    "start": 34.98,
+    "end": 35.32,
+    "id": "w80"
+  },
+  {
+    "text": "de",
+    "start": 35.32,
+    "end": 35.49,
+    "id": "w81"
+  },
+  {
+    "text": "clubes.",
+    "start": 35.49,
+    "end": 36.3,
+    "id": "w82"
+  },
+  {
+    "text": "E",
+    "start": 36.3,
+    "end": 36.38,
+    "id": "w83"
+  },
+  {
+    "text": "então",
+    "start": 36.38,
+    "end": 36.71,
+    "id": "w84"
+  },
+  {
+    "text": "veio",
+    "start": 36.71,
+    "end": 36.95,
+    "id": "w85"
+  },
+  {
+    "text": "o",
+    "start": 37,
+    "end": 37.05,
+    "id": "w86"
+  },
+  {
+    "text": "reconhecimento",
+    "start": 37.05,
+    "end": 37.87,
+    "id": "w87"
+  },
+  {
+    "text": "que",
+    "start": 38.05,
+    "end": 38.2,
+    "id": "w88"
+  },
+  {
+    "text": "conecta",
+    "start": 38.2,
+    "end": 38.73,
+    "id": "w89"
+  },
+  {
+    "text": "o",
+    "start": 38.74,
+    "end": 38.81,
+    "id": "w90"
+  },
+  {
+    "text": "começo",
+    "start": 38.81,
+    "end": 38.91,
+    "id": "w91"
+  },
+  {
+    "text": "desta",
+    "start": 39.35,
+    "end": 39.57,
+    "id": "w92"
+  },
+  {
+    "text": "história",
+    "start": 39.57,
+    "end": 40.07,
+    "id": "w93"
+  },
+  {
+    "text": "ao",
+    "start": 40.27,
+    "end": 40.33,
+    "id": "w94"
+  },
+  {
+    "text": "momento",
+    "start": 40.33,
+    "end": 40.97,
+    "id": "w95"
+  },
+  {
+    "text": "atual.",
+    "start": 41.1,
+    "end": 41.61,
+    "id": "w96"
+  },
+  {
+    "text": "Na",
+    "start": 41.69,
+    "end": 41.74,
+    "id": "w97"
+  },
+  {
+    "text": "lista",
+    "start": 41.74,
+    "end": 42.06,
+    "id": "w98"
+  },
+  {
+    "text": "divulgada",
+    "start": 42.06,
+    "end": 42.63,
+    "id": "w99"
+  },
+  {
+    "text": "pela",
+    "start": 42.63,
+    "end": 42.88,
+    "id": "w100"
+  },
+  {
+    "text": "vole",
+    "start": 42.88,
+    "end": 43.12,
+    "id": "w101"
+  },
+  {
+    "text": "e",
+    "start": 43.12,
+    "end": 43.18,
+    "id": "w102"
+  },
+  {
+    "text": "bowl",
+    "start": 43.18,
+    "end": 43.43,
+    "id": "w103"
+  },
+  {
+    "text": "world,",
+    "start": 43.43,
+    "end": 43.82,
+    "id": "w104"
+  },
+  {
+    "text": "com",
+    "start": 43.9,
+    "end": 44.07,
+    "id": "w105"
+  },
+  {
+    "text": "as",
+    "start": 44.07,
+    "end": 44.24,
+    "id": "w106"
+  },
+  {
+    "text": "dez",
+    "start": 44.24,
+    "end": 44.47,
+    "id": "w107"
+  },
+  {
+    "text": "melhores",
+    "start": 44.49,
+    "end": 45.17,
+    "id": "w108"
+  },
+  {
+    "text": "jogadoras",
+    "start": 45.17,
+    "end": 45.92,
+    "id": "w109"
+  },
+  {
+    "text": "da",
+    "start": 45.97,
+    "end": 46.1,
+    "id": "w110"
+  },
+  {
+    "text": "temporada",
+    "start": 46.1,
+    "end": 46.41,
+    "id": "w111"
+  },
+  {
+    "text": "de",
+    "start": 46.87,
+    "end": 47.03,
+    "id": "w112"
+  },
+  {
+    "text": "2006,",
+    "start": 47.03,
+    "end": 48.1,
+    "id": "w113"
+  },
+  {
+    "text": "Julia",
+    "start": 48.18,
+    "end": 48.59,
+    "id": "w114"
+  },
+  {
+    "text": "Bergman",
+    "start": 48.59,
+    "end": 49.12,
+    "id": "w115"
+  },
+  {
+    "text": "apareceu",
+    "start": 49.3,
+    "end": 50.05,
+    "id": "w116"
+  },
+  {
+    "text": "na",
+    "start": 50.05,
+    "end": 50.2,
+    "id": "w117"
+  },
+  {
+    "text": "8ª",
+    "start": 50.25,
+    "end": 50.7,
+    "id": "w118"
+  },
+  {
+    "text": "posição.",
+    "start": 51.15,
+    "end": 51.75,
+    "id": "w119"
+  },
+  {
+    "text": "O",
+    "start": 51.85,
+    "end": 51.87,
+    "id": "w120"
+  },
+  {
+    "text": "número",
+    "start": 51.87,
+    "end": 52.41,
+    "id": "w121"
+  },
+  {
+    "text": "chama",
+    "start": 52.41,
+    "end": 52.8,
+    "id": "w122"
+  },
+  {
+    "text": "atenção,",
+    "start": 52.98,
+    "end": 53.7,
+    "id": "w123"
+  },
+  {
+    "text": "mas",
+    "start": 53.7,
+    "end": 53.88,
+    "id": "w124"
+  },
+  {
+    "text": "o",
+    "start": 53.93,
+    "end": 53.98,
+    "id": "w125"
+  },
+  {
+    "text": "que",
+    "start": 53.98,
+    "end": 54.19,
+    "id": "w126"
+  },
+  {
+    "text": "ele",
+    "start": 54.19,
+    "end": 54.38,
+    "id": "w127"
+  },
+  {
+    "text": "mostra",
+    "start": 54.83,
+    "end": 54.86,
+    "id": "w128"
+  },
+  {
+    "text": "é",
+    "start": 54.86,
+    "end": 54.94,
+    "id": "w129"
+  },
+  {
+    "text": "ainda",
+    "start": 54.94,
+    "end": 55.34,
+    "id": "w130"
+  },
+  {
+    "text": "mais",
+    "start": 55.34,
+    "end": 55.55,
+    "id": "w131"
+  },
+  {
+    "text": "importante.",
+    "start": 55.75,
+    "end": 56.68,
+    "id": "w132"
+  },
+  {
+    "text": "A",
+    "start": 56.68,
+    "end": 56.82,
+    "id": "w133"
+  },
+  {
+    "text": "evolução",
+    "start": 56.82,
+    "end": 57.37,
+    "id": "w134"
+  },
+  {
+    "text": "de",
+    "start": 57.37,
+    "end": 57.51,
+    "id": "w135"
+  },
+  {
+    "text": "uma",
+    "start": 57.51,
+    "end": 57.72,
+    "id": "w136"
+  },
+  {
+    "text": "cleta",
+    "start": 57.72,
+    "end": 58.07,
+    "id": "w137"
+  },
+  {
+    "text": "que",
+    "start": 58.07,
+    "end": 58.28,
+    "id": "w138"
+  },
+  {
+    "text": "construiu",
+    "start": 58.28,
+    "end": 58.9,
+    "id": "w139"
+  },
+  {
+    "text": "sua",
+    "start": 58.93,
+    "end": 59.12,
+    "id": "w140"
+  },
+  {
+    "text": "carreira",
+    "start": 59.12,
+    "end": 59.7,
+    "id": "w141"
+  },
+  {
+    "text": "sem",
+    "start": 59.78,
+    "end": 59.95,
+    "id": "w142"
+  },
+  {
+    "text": "seguir",
+    "start": 59.95,
+    "end": 60.46,
+    "id": "w143"
+  },
+  {
+    "text": "exatamente",
+    "start": 60.46,
+    "end": 61.27,
+    "id": "w144"
+  },
+  {
+    "text": "o",
+    "start": 61.27,
+    "end": 61.45,
+    "id": "w145"
+  },
+  {
+    "text": "caminho",
+    "start": 61.45,
+    "end": 61.98,
+    "id": "w146"
+  },
+  {
+    "text": "que",
+    "start": 61.98,
+    "end": 62.23,
+    "id": "w147"
+  },
+  {
+    "text": "todos",
+    "start": 62.23,
+    "end": 62.31,
+    "id": "w148"
+  },
+  {
+    "text": "esperavam.",
+    "start": 62.76,
+    "end": 63.49,
+    "id": "w149"
+  },
+  {
+    "text": "E",
+    "start": 63.65,
+    "end": 63.66,
+    "id": "w150"
+  },
+  {
+    "text": "talvez",
+    "start": 63.66,
+    "end": 64.18,
+    "id": "w151"
+  },
+  {
+    "text": "tenha",
+    "start": 64.18,
+    "end": 64.6,
+    "id": "w152"
+  },
+  {
+    "text": "sido",
+    "start": 64.78,
+    "end": 64.95,
+    "id": "w153"
+  },
+  {
+    "text": "justamente",
+    "start": 64.95,
+    "end": 65.82,
+    "id": "w154"
+  },
+  {
+    "text": "isso",
+    "start": 65.82,
+    "end": 66.16,
+    "id": "w155"
+  },
+  {
+    "text": "que",
+    "start": 66.16,
+    "end": 66.19,
+    "id": "w156"
+  },
+  {
+    "text": "a",
+    "start": 66.19,
+    "end": 66.5,
+    "id": "w157"
+  },
+  {
+    "text": "levou",
+    "start": 66.63,
+    "end": 66.89,
+    "id": "w158"
+  },
+  {
+    "text": "até",
+    "start": 66.95,
+    "end": 67.19,
+    "id": "w159"
+  },
+  {
+    "text": "aqui.",
+    "start": 67.19,
+    "end": 67.86,
+    "id": "w160"
+  },
+  {
+    "text": "E",
+    "start": 67.86,
+    "end": 67.94,
+    "id": "w161"
+  },
+  {
+    "text": "agora",
+    "start": 67.94,
+    "end": 68.28,
+    "id": "w162"
+  },
+  {
+    "text": "eu",
+    "start": 68.28,
+    "end": 68.4,
+    "id": "w163"
+  },
+  {
+    "text": "quero",
+    "start": 68.42,
+    "end": 68.77,
+    "id": "w164"
+  },
+  {
+    "text": "saber",
+    "start": 68.77,
+    "end": 69.12,
+    "id": "w165"
+  },
+  {
+    "text": "a",
+    "start": 69.12,
+    "end": 69.19,
+    "id": "w166"
+  },
+  {
+    "text": "sua",
+    "start": 69.19,
+    "end": 69.4,
+    "id": "w167"
+  },
+  {
+    "text": "opinião.",
+    "start": 69.4,
+    "end": 70.14,
+    "id": "w168"
+  },
+  {
+    "text": "Você",
+    "start": 70.22,
+    "end": 70.41,
+    "id": "w169"
+  },
+  {
+    "text": "teria",
+    "start": 70.41,
+    "end": 70.75,
+    "id": "w170"
+  },
+  {
+    "text": "feito",
+    "start": 70.75,
+    "end": 71.09,
+    "id": "w171"
+  },
+  {
+    "text": "a",
+    "start": 71.09,
+    "end": 71.15,
+    "id": "w172"
+  },
+  {
+    "text": "mesma",
+    "start": 71.15,
+    "end": 71.49,
+    "id": "w173"
+  },
+  {
+    "text": "escolha",
+    "start": 71.49,
+    "end": 71.96,
+    "id": "w174"
+  },
+  {
+    "text": "que",
+    "start": 71.96,
+    "end": 72.16,
+    "id": "w175"
+  },
+  {
+    "text": "Julia",
+    "start": 72.16,
+    "end": 72.5,
+    "id": "w176"
+  },
+  {
+    "text": "em",
+    "start": 72.5,
+    "end": 72.63,
+    "id": "w177"
+  },
+  {
+    "text": "2022,",
+    "start": 72.63,
+    "end": 73.5,
+    "id": "w178"
+  },
+  {
+    "text": "priorizando",
+    "start": 73.58,
+    "end": 74.13,
+    "id": "w179"
+  },
+  {
+    "text": "a",
+    "start": 74.13,
+    "end": 74.15,
+    "id": "w180"
+  },
+  {
+    "text": "faculdade,",
+    "start": 74.2,
+    "end": 74.86,
+    "id": "w181"
+  },
+  {
+    "text": "mesmo",
+    "start": 74.86,
+    "end": 75.26,
+    "id": "w182"
+  },
+  {
+    "text": "sabendo",
+    "start": 75.26,
+    "end": 75.82,
+    "id": "w183"
+  },
+  {
+    "text": "que",
+    "start": 75.82,
+    "end": 75.95,
+    "id": "w184"
+  },
+  {
+    "text": "poderia",
+    "start": 75.96,
+    "end": 76.1,
+    "id": "w185"
+  },
+  {
+    "text": "ficar",
+    "start": 76.1,
+    "end": 76.55,
+    "id": "w186"
+  },
+  {
+    "text": "de",
+    "start": 76.55,
+    "end": 76.71,
+    "id": "w187"
+  },
+  {
+    "text": "fora",
+    "start": 76.71,
+    "end": 77.06,
+    "id": "w188"
+  },
+  {
+    "text": "de",
+    "start": 77.06,
+    "end": 77.21,
+    "id": "w189"
+  },
+  {
+    "text": "um",
+    "start": 77.21,
+    "end": 77.29,
+    "id": "w190"
+  },
+  {
+    "text": "mundial?",
+    "start": 77.49,
+    "end": 78.14,
+    "id": "w191"
+  },
+  {
+    "text": "Conta",
+    "start": 78.22,
+    "end": 78.41,
+    "id": "w192"
+  },
+  {
+    "text": "pra",
+    "start": 78.41,
+    "end": 78.58,
+    "id": "w193"
+  },
+  {
+    "text": "gente",
+    "start": 78.58,
+    "end": 78.86,
+    "id": "w194"
+  },
+  {
+    "text": "nos",
+    "start": 78.86,
+    "end": 79.03,
+    "id": "w195"
+  },
+  {
+    "text": "comentários.",
+    "start": 79.03,
+    "end": 79.71,
+    "id": "w196"
+  },
+  {
+    "text": "Quero",
+    "start": 79.93,
+    "end": 80.16,
+    "id": "w197"
+  },
+  {
+    "text": "ler",
+    "start": 80.16,
+    "end": 80.34,
+    "id": "w198"
+  },
+  {
+    "text": "o",
+    "start": 80.34,
+    "end": 80.4,
+    "id": "w199"
+  },
+  {
+    "text": "que",
+    "start": 80.4,
+    "end": 80.58,
+    "id": "w200"
+  },
+  {
+    "text": "você",
+    "start": 80.58,
+    "end": 80.83,
+    "id": "w201"
+  },
+  {
+    "text": "pensa.",
+    "start": 80.83,
+    "end": 81.36,
+    "id": "w202"
+  }
+]

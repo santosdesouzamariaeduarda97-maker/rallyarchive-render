@@ -1,0 +1,95 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;background:#0B0B0B;overflow:hidden;font-family:Inter,sans-serif;color:#F3EFE6}
+.kbw{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform}
+.kbw > video,.kbw > img{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.kbw.contain > img{object-fit:contain;background:#0B0B0B}
+.shade{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(ellipse 85% 75% at 50% 45%,rgba(11,11,11,0) 40%,rgba(11,11,11,.72) 100%),
+  linear-gradient(180deg,rgba(11,11,11,.55) 0%,rgba(11,11,11,0) 22%,rgba(11,11,11,0) 60%,rgba(11,11,11,.8) 100%)}
+.ov{position:absolute;inset:0;pointer-events:none}
+.dim{position:absolute;inset:0;background:#0B0B0B}
+.kicker{font-family:'IBM Plex Mono',monospace;font-size:30px;letter-spacing:.32em;text-transform:uppercase;color:#D4AF37}
+.mono{font-family:'IBM Plex Mono',monospace}
+.osw{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;line-height:.92}
+.gold{color:#D4AF37}
+.ink{color:#F3EFE6}
+.center{position:absolute;left:0;right:0;text-align:center}
+.lower{position:absolute;left:150px;bottom:150px}
+.lower .bar{width:90px;height:4px;background:#D4AF37;margin-bottom:18px}
+.lower .t1{font-family:Oswald,sans-serif;font-weight:700;font-size:64px;text-transform:uppercase;color:#F3EFE6;letter-spacing:.02em}
+.lower .t2{font-family:'IBM Plex Mono',monospace;font-size:30px;letter-spacing:.3em;color:#D4AF37;text-transform:uppercase;margin-top:10px}
+.stamp{position:absolute;padding:14px 34px;border:7px solid currentColor;outline:3px solid currentColor;outline-offset:6px;
+  font-family:Oswald,sans-serif;font-weight:700;font-size:88px;letter-spacing:.06em;text-transform:uppercase;line-height:1;white-space:nowrap}
+.stamp.ok{color:#D4AF37} .stamp.no{color:#C9483B}
+.chip{display:inline-block;padding:12px 26px;margin:8px 0;border:2px solid #D4AF37;background:rgba(11,11,11,.82);
+  font-family:'IBM Plex Mono',monospace;font-size:34px;letter-spacing:.18em;color:#F1D68A;text-transform:uppercase}
+.card{position:absolute;background:#161514;border:2px solid #D4AF37;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.card img{display:block;object-fit:cover}
+.clipmark{position:absolute;width:26px;height:70px;border:5px solid #D4AF37;border-radius:14px;top:-34px}
+.field{font-family:'IBM Plex Mono',monospace;font-size:28px;letter-spacing:.14em;color:#F3EFE6;text-transform:uppercase;margin:12px 0}
+.field b{color:#D4AF37;font-weight:400;display:inline-block;width:260px}
+.q{position:absolute;left:180px;right:180px;font-family:Oswald,sans-serif;font-weight:700;font-size:92px;line-height:1.08;text-transform:uppercase;color:#F3EFE6}
+.q span{display:inline-block;margin-right:.24em}
+.q .hl{color:#D4AF37}
+.split{position:absolute;inset:0;display:flex}
+.split .half{position:relative;flex:1;overflow:hidden}
+.split .half img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.split .half .lab{position:absolute;left:0;right:0;bottom:120px;text-align:center}
+.split .div{position:absolute;left:958px;top:0;width:4px;height:1080px;background:#D4AF37}
+.flap{position:absolute;display:flex;gap:18px}
+.flap .d{position:relative;width:250px;height:340px;background:#161514;border:2px solid #8A6A1F;border-radius:14px;overflow:hidden;perspective:900px}
+.flap .d span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Oswald,sans-serif;font-weight:700;font-size:290px;color:#D4AF37;backface-visibility:hidden}
+.flap .d:after{content:'';position:absolute;left:0;right:0;top:169px;height:2px;background:rgba(0,0,0,.8)}
+.film{position:absolute;left:0;right:0;height:330px;top:375px;background:#050505;border-top:2px solid #8A6A1F;border-bottom:2px solid #8A6A1F}
+.film .perf{position:absolute;left:-200px;right:-200px;height:34px;background:repeating-linear-gradient(90deg,transparent 0 26px,#8A6A1F 26px 52px,transparent 52px 80px)}
+.film .perf.t{top:12px}.film .perf.b{bottom:12px}
+.tlbar{position:absolute;left:220px;right:220px;height:3px;background:#8A6A1F}
+.tick{position:absolute;top:-14px;width:30px;height:30px;border-radius:50%;background:#0B0B0B;border:4px solid #D4AF37;margin-left:-15px}
+.tick .y{position:absolute;top:44px;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:Oswald,sans-serif;font-weight:700;font-size:48px;color:#D4AF37}
+.tick .l{position:absolute;top:104px;left:50%;transform:translateX(-50%);width:380px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:28px;letter-spacing:.14em;color:#F3EFE6;text-transform:uppercase}
+.mapbg{position:absolute;inset:0;background:
+  radial-gradient(ellipse at 50% 50%,#17140d 0%,#0B0B0B 75%),#0B0B0B}
+.mapgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(212,175,55,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,55,.07) 1px,transparent 1px);background-size:120px 120px}
+.pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#D4AF37;box-shadow:0 0 0 8px rgba(212,175,55,.25),0 0 30px #D4AF37}
+.pinl{position:absolute;font-family:'IBM Plex Mono',monospace;font-size:28px;letter-spacing:.2em;color:#F3EFE6;text-transform:uppercase;white-space:nowrap}
+.pinl b{display:block;font-family:Oswald,sans-serif;font-size:40px;color:#D4AF37;letter-spacing:.04em}
+.watermark{position:absolute;right:70px;top:56px;font-family:'IBM Plex Mono',monospace;font-size:18px;letter-spacing:.35em;color:rgba(212,175,55,.75)}
+.sub{position:absolute;display:flex;align-items:center;gap:22px;padding:22px 40px 22px 26px;background:#0B0B0B;border:3px solid #D4AF37;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.sub .logo{width:78px;height:78px;border-radius:50%;background:#D4AF37;display:flex;align-items:center;justify-content:center;font-family:Oswald,sans-serif;font-weight:700;font-size:38px;color:#0B0B0B}
+.sub .nm{font-family:Oswald,sans-serif;font-weight:700;font-size:40px;color:#F3EFE6;letter-spacing:.03em}
+.sub .btn{position:relative;width:300px;height:76px;border-radius:12px;overflow:hidden}
+.sub .btn span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Oswald,sans-serif;font-weight:700;font-size:34px;letter-spacing:.08em}
+.sub .b1{background:#D4AF37;color:#0B0B0B} .sub .b2{background:#2a2720;color:#D4AF37}
+</style>
+  <div id="root" data-composition-id="s1" data-width="1920" data-height="1080">
+    <div id="s1-f" class="clip ov" data-start="0" data-duration="3.6" data-track-index="1" style="z-index:600">
+    <div id="s1-folder" style="position:absolute;left:510px;top:230px;width:900px;height:620px">
+      <div style="position:absolute;inset:0;background:#141210;border:2px solid #8A6A1F;border-radius:10px"></div>
+      <div id="s1-tab" style="position:absolute;left:0;top:-46px;width:300px;height:50px;background:#141210;border:2px solid #8A6A1F;border-bottom:none;border-radius:10px 10px 0 0"></div>
+      <div id="s1-page" style="position:absolute;left:40px;top:40px;right:40px;bottom:40px;background:#F3EFE6;opacity:0"></div>
+      <div id="s1-file" style="position:absolute;left:80px;top:90px;right:80px;opacity:0">
+        <div class="kicker" style="color:#8A6A1F">ARQUIVO Nº 001</div>
+        <div class="osw" style="font-size:110px;color:#0B0B0B;margin-top:20px">JÚLIA BERGMANN</div>
+        <div class="mono" style="font-size:26px;letter-spacing:.2em;color:#3a3326;margin-top:20px">PONTEIRA · SELEÇÃO BRASILEIRA</div>
+      </div>
+      <div id="s1-cover" style="position:absolute;inset:0;background:#1b1813;border:2px solid #D4AF37;border-radius:10px;transform-origin:50% 0%">
+        <div id="s1-stamp" class="stamp ok" style="left:150px;top:220px;font-size:96px">RALLYARCHIVE</div>
+      </div>
+    </div></div>
+    <div class="shade" style="z-index:400"></div>
+    <div class="watermark" data-layout-ignore style="z-index:900">RALLYARCHIVE</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#s1-folder',{y:80,opacity:0},{y:0,opacity:1,duration:0.45,ease:'expo.out'},0);
+    tl.fromTo('#s1-stamp',{opacity:0,scale:2.4,rotation:-14},{opacity:1,scale:1,rotation:-7,duration:0.16,ease:'power4.in'},0.45);
+    tl.fromTo('#s1-folder',{x:0},{keyframes:{x:[0,-8,7,-3,0]},duration:0.22,ease:'none'},0.61);
+    tl.fromTo('#s1-cover',{rotationX:0},{rotationX:-110,duration:0.7,ease:'power3.inOut'},1.5);
+    tl.to('#s1-cover',{opacity:0,duration:0.2},2.05);
+    tl.fromTo('#s1-page',{opacity:0},{opacity:1,duration:0.3},1.6);
+    tl.fromTo('#s1-file',{opacity:0,y:20},{opacity:1,y:0,duration:0.5,ease:'expo.out'},1.95);
+    tl.to('#s1-folder',{scale:2.6,opacity:0,duration:0.55,ease:'power3.in'},3.0);
+    window.__timelines["s1"] = tl;
+  </script>
+</template>

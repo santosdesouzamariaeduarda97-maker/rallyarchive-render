@@ -1,0 +1,99 @@
+name: render
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "test = um trecho de 10 s; full = video inteiro em partes"
+        default: test
+        type: choice
+        options: [test, full]
+      only:
+        description: "Opcional: refazer so estas partes (ex: 3,7). Vazio = todas"
+        default: ""
+        required: false
+
+permissions:
+  contents: write
+
+env:
+  HF: npx --yes hyperframes@0.10.82
+  TOTAL: "671.8"
+  CHUNK: "48"
+  TAG: render-assets
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          mode = "${{ inputs.mode }}"
+          only = [int(x) for x in "${{ inputs.only }}".replace(" ", "").split(",") if x]
+          total, chunk = float(os.environ["TOTAL"]), int(os.environ["CHUNK"])
+          if mode == "test":
+              parts = [{"i": 0, "s": "0", "e": "10"}]
+          else:
+              parts, i, s = [], 0, 0
+              while s < total - 1e-6:
+                  e = min(s + chunk, total)
+                  parts.append({"i": i, "s": f"{s:g}", "e": f"{e:g}"})
+                  i += 1; s += chunk
+              if only:
+                  parts = [p for p in parts if p["i"] in only]
+          print("matrix=" + json.dumps({"include": parts}))
+          PY
+      - name: ensure release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "Render" --notes "Partes e video final"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: doctor
+        run: $HF doctor --json | head -c 4000 || true
+      - name: render part
+        env:
+          PRODUCER_PAGE_UNRESPONSIVE_TIMEOUT_MS: "600000"
+        run: |
+          n=$(printf "%02d" ${{ matrix.i }})
+          mkdir -p out
+          start=$(date +%s)
+          $HF render --start ${{ matrix.s }} --end ${{ matrix.e }} --quality delivery --fps 30 --workers auto -o "out/${{ inputs.mode }}_part_$n.mp4"
+          echo "seconds=$(( $(date +%s) - start ))"
+          ffprobe -v error -count_packets -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,nb_read_packets:format=duration -of compact "out/${{ inputs.mode }}_part_$n.mp4"
+      - name: upload part
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release upload "$TAG" out/*.mp4 --clobber -R "$GITHUB_REPOSITORY"
+
+  merge:
+    needs: render
+    if: ${{ inputs.mode == 'full' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: download parts
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: mkdir -p parts && gh release download "$TAG" -p "full_part_*.mp4" -D parts -R "$GITHUB_REPOSITORY"
+      - name: merge
+        run: bash ci/merge.sh parts RallyArchive_Julia_Bergmann.mp4
+      - name: upload final
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release upload "$TAG" RallyArchive_Julia_Bergmann.mp4 --clobber -R "$GITHUB_REPOSITORY"
